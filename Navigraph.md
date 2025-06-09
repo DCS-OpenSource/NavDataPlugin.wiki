@@ -17,51 +17,41 @@ package.path = package.path..";"..LockOn_Options.common_script_path.."?.lua"
 Navigraph = require("NavDataPlugin.NavDataPluginNavigraphHelper")
 ```
 
-
-## Function References
-
-## Overview
-
-This page documents every exported function from **MyLibrary**, grouped by category.
-
----
-
 ## Function List
 
-| Function                | Parameters           | Returns           | Description                                 |
-|-------------------------|----------------------|-------------------|---------------------------------------------|
-| `setNavDataFilePath`    | `filePath: string`   | `void`            | Sets the path of the navigation folder.     |
-| `getNavDataFilePath`    | _none_               | `filePath: string`| Gets the current navigation folder path.    |
-| `loadNavDataHeader`     | _none_               | `header: table`   | Returns the metatable of the NavData, or `nil`|
-| `isNavDataAvailable`    | _none_               | `isAvailable: bool`| Returns a boolean value depending on NavData|
+| Function                | Parameters           | Returns             | Description                                 |
+|-------------------------|----------------------|---------------------|---------------------------------------------|
+| [`setNavDataFilePath`](#setnavdatafilepathfilepath-string) | `filePath: string`   | `nil`                | Sets the path of the navigation folder.     |
+| `getNavDataFilePath`    | _none_               | `filePath: string`  | Gets the current navigation folder path.    |
+| `loadNavDataHeader`     | _none_               | `header: table`     | Returns the metatable of the NavData, or `nil`|
+| `isNavDataAvailable`    | _none_               | `isAvailable: bool` | Returns a boolean value depending on NavData|
 
 
 ---
 
 ## Detailed Documentation
 
----
-
-### `loadConfig(filePath: string) → Config`
+### `setNavDataFilePath(filepath: String)`
 
 **Description**  
-Reads the file at `filePath`, parses its JSON contents, and returns a `Config` object. Throws an error if the file is missing or malformed.
+Allows the user to set the location of the NavData folder location.
+
+!!! Note
+    If the specified path does not exist, it will be created.
 
 **Parameters**  
 | Name      | Type     | Description                     |
 |-----------|----------|---------------------------------|
-| `filePath`| `string` | Path to the JSON configuration. |
+| `filePath`| `string` | Path to the AIRAC folder location. |
 
 **Returns**  
-`Config` — an object matching the library’s configuration schema.
+`nil` — This function does not return a value
 
 **Example**  
-```js
-import { loadConfig } from 'MyLibrary';
+```lua
+-- This example creates a folder with the path Saved Games/DCS/Navigraph/
+local lfs = require("lfs") -- DCS built in lua file system
 
-try {
-  const cfg = loadConfig('./settings.json');
-  console.log('Loaded config:', cfg);
-} catch (err) {
-  console.error('Failed to load config:', err);
-}
+-- lfs.writedir() returns a string with the path to the users Saved Games/DCS folder
+Navigraph.setNavDataFilePath(lfs.writedir() .. "Navigraph")
+```
