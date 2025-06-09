@@ -1,8 +1,7 @@
-## Navigraph
 You can use our extension to parse Navigraph/Jeppessen AIRAC data to create an extremely in depth.
 
-!!! Warning
-    The Caucasus map in DCS World does not seem to line up completely with real world data, although all other test maps have lined up fine.
+> [!Warning]
+> The Caucasus map in DCS World does not seem to line up completely with real world data, although all other test maps have lined up fine.
 
 
 
@@ -55,3 +54,5 @@ local lfs = require("lfs") -- DCS built in lua file system
 -- lfs.writedir() returns a string with the path to the users Saved Games/DCS folder
 Navigraph.setNavDataFilePath(lfs.writedir() .. "Navigraph")
 ```
+
+
