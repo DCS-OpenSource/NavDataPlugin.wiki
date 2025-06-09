@@ -12,8 +12,8 @@ While all the functions to create this yourself are exposed in DCS Lua, they are
 * Helper functions for various useful tasks such as range sorting.
 
 ## Table of contents
-* [NavDataPlugin](NavDataPlugin.md)
-* [Navigraph Integration](Navigraph.md)
+* [NavDataPlugin](NavDataPlugin)
+* [Navigraph Integration](Navigraph)
 
 ---
 ## Download and install guide
