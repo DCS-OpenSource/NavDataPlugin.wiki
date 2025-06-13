@@ -6,7 +6,7 @@ If a user does not have a Navigraph subsription, revert to the default NavDataPl
 
 ---
 
-# Configure the Navigraph extension:
+# Configure the NavdataPlugin:
 ```lua
 -- This allows the use of require statements. require uses . instead of / for folder sepparators.
 -- Require only loads the lua once saving loading time.
