@@ -2,8 +2,6 @@
 This Lua plugin collects the many map functions for navigation information into a few simple easy to use functions.
 see the [Function List](#function-list) below. 
 
-If a user does not have a Navigraph subsription, revert to the default NavDataPlugin module included in this repo, which will allow all users to get the minimum functionality from your aircraft.
-
 ---
 
 # Configure the NavdataPlugin:
